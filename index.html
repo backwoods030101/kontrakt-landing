@@ -58,16 +58,18 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 
 /* ── Шапка ─────────────────────────────── */
 .header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.header .wrap{max-width:1240px} /* шапка шире контентной колонки: меню в одну строку */
 .header__in{display:flex;align-items:center;gap:24px;min-height:64px}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .brand small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
 .nav{display:flex;gap:22px;margin-left:auto}
-.nav a{text-decoration:none;font-size:15px;color:var(--olive);padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.nav a{text-decoration:none;font-size:15px;color:var(--olive);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s,color .2s}
 .nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
 .header__phone{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap}
-.header__cta{margin-left:6px;padding:9px 18px;min-height:42px;font-size:14px;white-space:nowrap}
-@media (max-width:860px){.nav,.header__phone{display:none}.header__cta{padding:8px 14px;font-size:13px;min-height:40px}}
-@media (max-width:480px){.header .wrap{padding:0 12px}.header__in{gap:12px}.brand{font-size:15px}.brand small{display:none}.header__cta{padding:8px 12px;font-size:12.5px}}
+.btn.header__cta{margin-left:6px;padding:6px 16px;min-height:42px;font-size:14px;line-height:1.08}
+.header__cta span{display:block;text-align:center} /* «Оставить» над «заявку» */
+@media (max-width:860px){.nav,.header__phone{display:none}.btn.header__cta{padding:8px 14px;font-size:13px;min-height:40px}}
+@media (max-width:480px){.header .wrap{padding:0 12px}.header__in{gap:12px}.brand{font-size:15px}.brand small{display:none}.btn.header__cta{padding:6px 12px;font-size:12.5px}}
 
 /* ── Кнопки ─────────────────────────────── */
 .btn{
@@ -234,7 +236,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
     </nav>
     <!-- ЗАМЕНИТЬ: телефон организации (когда клиент пришлёт по брифу) -->
     <span class="header__phone">тел. уточняется</span>
-    <a class="btn header__cta" href="#lead">Оставить заявку</a>
+    <a class="btn header__cta" href="#lead"><span>Оставить<br>заявку</span></a>
   </div>
 </header>
 
