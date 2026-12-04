@@ -128,6 +128,7 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
     var phone = form.phone.value.trim();
     var age = form.age.value.trim();
     var city = form.city.value.trim();
+    var specialty = form.specialty ? form.specialty.value.trim() : '';
     var consent = form.consent.checked;
 
     if (!validPhone(phone)) {
@@ -143,6 +144,7 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
     }
 
     var btn = form.querySelector('button[type="submit"]');
+    var btnOriginalText = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Отправляем…';
 
@@ -151,7 +153,8 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
       'Имя: ' + (name || '—'),
       'Телефон: ' + phone,
       'Возраст: ' + (age || '—'),
-      'Город: ' + (city || '—')
+      'Город: ' + (city || '—'),
+      'Специальность: ' + (specialty || '—')
     ];
     if (utm.utm_campaign) tgLines.push('Кампания: ' + utm.utm_campaign);
     if (utm.utm_content) tgLines.push('Объявление: ' + utm.utm_content);
@@ -163,6 +166,7 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
       phone: phone,
       age: age,
       city: city,
+      specialty: specialty,
       page: window.location.href,
       utm: utm,
       tg_message: tgLines.join('\n'),
@@ -177,7 +181,7 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
     }).catch(function () {
       alert('Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.');
       btn.disabled = false;
-      btn.textContent = 'Оставить заявку';
+      btn.textContent = btnOriginalText;
     });
   });
 });
