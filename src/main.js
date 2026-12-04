@@ -190,9 +190,39 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
 var yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-/* ── Фоновое видео: если у пользователя включено «уменьшить движение»
-   в системе, не проигрываем ролик (останется постер-кадр). ────────── */
-if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+/* ── Фоновое видео: надёжный запуск на мобильных устройствах ──────────
+   Если автоплей заблокирован системой (энергосбережение, экономия
+   трафика) или ролик не загрузился — показываем статичный постер-кадр,
+   верхний блок не «пустеет».                                        */
+(function () {
   var bgVideo = document.querySelector('.hero__bg');
-  if (bgVideo) { bgVideo.removeAttribute('autoplay'); bgVideo.pause(); }
-}
+  if (!bgVideo) return;
+
+  function fallbackPoster() {
+    var img = document.createElement('img');
+    img.className = 'hero__bg';
+    img.src = './assets/img/hero-poster.jpg';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    if (bgVideo.isConnected) bgVideo.replaceWith(img);
+  }
+
+  // «Уменьшить движение» в системе — статичный кадр без видео.
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { fallbackPoster(); return; }
+
+  bgVideo.muted = true; // на части устройств autoplay срабатывает только так
+  bgVideo.addEventListener('error', fallbackPoster);
+  var src = bgVideo.querySelector('source');
+  if (src) src.addEventListener('error', fallbackPoster);
+  try {
+    var attempt = bgVideo.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(fallbackPoster); // автоплей заблокирован — ставим постер
+    }
+  } catch (e) { fallbackPoster(); }
+  // Страховка: если через 3 с ролик так и не заиграл — показываем постер
+  setTimeout(function () {
+    if (bgVideo.isConnected && bgVideo.paused && bgVideo.readyState < 3) fallbackPoster();
+  }, 3000);
+})();
