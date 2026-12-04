@@ -166,6 +166,11 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .spec{border-top:2px solid var(--line-strong);padding-top:18px}
 .spec h3{font-size:19px;margin-bottom:8px}
 .spec p{font-size:14.5px;color:var(--olive)}
+/* Карточки специальностей: с фото и текстовые — единый стиль */
+.spec--img,.spec--txt{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);padding-top:0;overflow:hidden}
+.spec--img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line-strong);transition:transform .45s ease}
+.spec--img:hover img{transform:scale(1.03)}
+.spec--img .spec__body,.spec--txt{padding:20px 22px 24px}
 .fix{
   margin-top:56px;border:1px solid var(--line-strong);border-radius:var(--radius);
   background:var(--paper);padding:36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
@@ -365,12 +370,27 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
     <h2>Специальность — по навыкам кандидата</h2>
     <p class="lead">Подбираем должность под ваш опыт и подготовку: от водителей и механиков до операторов БПЛА и штурмовых подразделений. Должность указана заранее — в отношении к воинской части.</p>
     <div class="specs__grid">
-      <div class="spec"><h3>Водитель</h3><p>Категории B/C/CE. Перевозки личного состава и грузов, обслуживание техники.</p></div>
-      <div class="spec"><h3>Оператор БПЛА</h3><p>Пилотирование и обслуживание беспилотных комплексов — с обучением в части.</p></div>
-      <div class="spec"><h3>Механик</h3><p>Ремонт, техническое обслуживание и поддержка автомобильной и специальной техники.</p></div>
-      <div class="spec"><h3>МОГ</h3><p>Мобильные огневые группы — противодействие беспилотникам противника.</p></div>
-      <div class="spec"><h3>Штурмовые подразделения</h3><p>Для кандидатов с соответствующей физической подготовкой и опытом.</p></div>
-      <div class="spec"><h3>Другая специальность</h3><p>Расскажите о своих навыках — подберём должность в частях ЦВО или ЮВО.</p></div>
+      <div class="spec spec--img">
+        <img src="./assets/img/driver.jpg" alt="Военный грузовой автомобиль — работа водителем по контракту" width="960" height="537" loading="lazy">
+        <div class="spec__body"><h3>Водитель</h3><p>Категории B/C/CE. Перевозки личного состава и грузов, обслуживание техники.</p></div>
+      </div>
+      <div class="spec spec--img">
+        <img src="./assets/img/drone.jpg" alt="Оператор управляет беспилотным летательным аппаратом в поле" width="960" height="537" loading="lazy">
+        <div class="spec__body"><h3>Оператор БПЛА</h3><p>Пилотирование и обслуживание беспилотных комплексов — с обучением в части.</p></div>
+      </div>
+      <div class="spec spec--img">
+        <img src="./assets/img/mechanic.jpg" alt="Механик в воинской части выполняет сварочные работы" width="960" height="537" loading="lazy">
+        <div class="spec__body"><h3>Механик</h3><p>Ремонт, техническое обслуживание и поддержка автомобильной и специальной техники.</p></div>
+      </div>
+      <div class="spec spec--img">
+        <img src="./assets/img/assault.jpg" alt="Боец штурмового подразделения в полной экипировке" width="960" height="537" loading="lazy">
+        <div class="spec__body"><h3>Штурмовые подразделения</h3><p>Для кандидатов с соответствующей физической подготовкой и опытом.</p></div>
+      </div>
+      <div class="spec spec--img">
+        <img src="./assets/img/mog.jpg" alt="Боец мобильной огневой группы у зенитной установки" width="960" height="540" loading="lazy">
+        <div class="spec__body"><h3>МОГ</h3><p>Мобильные огневые группы — противодействие беспилотникам противника.</p></div>
+      </div>
+      <div class="spec spec--txt"><h3>Другая специальность</h3><p>Расскажите о своих навыках — подберём должность в частях ЦВО или ЮВО.</p></div>
     </div>
     <div class="fix">
       <div>
