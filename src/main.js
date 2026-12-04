@@ -226,3 +226,33 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     if (bgVideo.isConnected && bgVideo.paused && bgVideo.readyState < 3) fallbackPoster();
   }, 3000);
 })();
+
+/* ── Анимации появления блоков (строгие: один раз, без циклов) ──────
+   Элементы с data-reveal появляются при входе в экран: плавный подъём
+   на 16px и проявление, внутри одного блока — небольшой каскад 70 мс. */
+(function () {
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!items.length) return;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  // Каскад: соседние элементы одного родителя появляются с шагом 70 мс
+  var counters = new Map();
+  items.forEach(function (el) {
+    var parent = el.parentElement;
+    var index = counters.get(parent) || 0;
+    el.style.transitionDelay = (index * 70) + 'ms';
+    counters.set(parent, index + 1);
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(function (el) { io.observe(el); });
+})();
