@@ -72,15 +72,17 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .header__cta span{display:block;text-align:center} /* «Оставить» над «заявку» */
 @media (max-width:860px){
   .nav{display:none}
-  .header__in{flex-wrap:wrap;row-gap:6px;align-content:center;padding:8px 0 10px}
-  .brand{flex:1 1 100%;margin-left:6px} /* бренд на своей строке, чуть правее от края */
+  .header__in{flex-wrap:nowrap;gap:8px;min-height:56px;padding:6px 0} /* компактная шапка в одну строку */
+  .brand{margin-left:6px;margin-right:auto;font-size:14px} /* бренд слева, чуть правее от края */
+  .brand small{display:none}
   .header__phone{ /* номер в прямоугольной рамке, слева от кнопки */
-    order:5;flex:0 1 auto;margin-left:6px;padding:8px 12px;font-size:13px;
+    flex:none;margin-left:0;padding:6px 10px;font-size:11.5px;
   }
-  .btn.header__cta{order:6;margin-left:auto;padding:8px 14px;font-size:13px;min-height:40px}
-  section[id]{scroll-margin-top:116px} /* шапка на мобильном выше: две строки */
+  .btn.header__cta{margin-left:0;padding:5px 10px;font-size:11.5px;min-height:36px}
+  section[id]{scroll-margin-top:68px} /* шапка на мобильном ниже: одна строка */
 }
-@media (max-width:480px){.header .wrap{padding:0 12px}.header__in{gap:12px}.brand{font-size:15px}.brand small{display:none}.btn.header__cta{padding:6px 12px;font-size:12.5px}.header__phone{font-size:12px}}
+@media (max-width:480px){.header .wrap{padding:0 8px}.header__in{gap:5px}.brand{margin-left:4px;font-size:13px}.btn.header__cta{padding:4px 8px;font-size:10.5px}.header__phone{font-size:10.5px;padding:5px 8px}}
+@media (max-width:360px){.header .wrap{padding:0 6px}.header__in{gap:4px}.brand{margin-left:0;font-size:12px}.header__phone{font-size:9.5px;padding:3px 6px}.btn.header__cta{font-size:10px;padding:3px 6px}}
 
 /* ── Кнопки ─────────────────────────────── */
 .btn{
@@ -159,6 +161,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .stat__v{font-family:"Roboto Mono",monospace;font-weight:700;font-size:clamp(19px,2vw,27px);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .stat__l{font-size:13.5px;color:var(--olive);margin-top:8px;line-height:1.45}
 @media (max-width:860px){.stats__grid{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:none}.stat__v{white-space:normal;font-size:20px}}
+@media (max-width:400px){.stats__grid{grid-template-columns:1fr}.stat:nth-child(n){border-left:none;border-top:1px solid var(--line)}.stat:nth-child(1){border-top:none}} /* на узких экранах цифры одной колонкой, без переполнения */
 
 /* ── Шаги ──────────────────────────────── */
 .steps__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
