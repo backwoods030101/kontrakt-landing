@@ -17,7 +17,7 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Палитра: светлый оливково-кремовый фон, тёмно-оливковые секции, один сигнальный акцент */
@@ -36,11 +36,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"Bricolage Grotesque",-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);
   -webkit-font-smoothing:antialiased;
 }
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--olive-2);outline-offset:2px}
@@ -51,7 +51,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .section{padding:96px 0}
 .section--dark{background:var(--ink);color:#f2f5da}
 .section--dark :focus-visible{outline-color:var(--accent)}
-.eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
+.eyebrow{font-family:"Roboto Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
 .section--dark .eyebrow{color:#aab87e}
 .lead{font-size:19px;max-width:62ch;color:var(--olive)}
 .section--dark .lead{color:#cfd8a8}
@@ -61,11 +61,11 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .header .wrap{max-width:1240px} /* шапка шире контентной колонки: меню в одну строку */
 .header__in{display:flex;align-items:center;gap:24px;min-height:64px}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.brand small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.brand small{display:block;font-family:"Roboto Mono",monospace;font-size:10.5px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;font-size:15px;color:var(--olive);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s,color .2s}
 .nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
-.header__phone{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.header__phone{font-family:"Roboto Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
 .btn.header__cta{margin-left:6px;padding:6px 16px;min-height:42px;font-size:14px;line-height:1.08}
 .header__cta span{display:block;text-align:center} /* «Оставить» над «заявку» */
 @media (max-width:860px){.nav,.header__phone{display:none}.btn.header__cta{padding:8px 14px;font-size:13px;min-height:40px}}
@@ -99,10 +99,10 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .hero__sub{font-size:19px;color:#cfd8a8;max-width:46ch;margin-bottom:26px}
 .hero__chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 .hero__chips li{
-  font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.06em;
+  font-family:"Roboto Mono",monospace;font-size:12.5px;letter-spacing:.06em;
   border:1px solid rgba(247,255,228,.35);border-radius:999px;padding:8px 14px;color:#dfe7bd;
 }
-.hero__meta{margin-top:34px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#9aa97a;letter-spacing:.04em}
+.hero__meta{margin-top:34px;font-family:"Roboto Mono",monospace;font-size:12.5px;color:#9aa97a;letter-spacing:.04em}
 
 /* Карточка формы */
 .form-card{
@@ -112,7 +112,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .form-card__title{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
 .form-card__sub{font-size:14px;color:var(--muted);margin-bottom:18px}
 .field{margin-bottom:12px}
-.field label{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
+.field label{display:block;font-family:"Roboto Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
 .field input{
   width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -137,7 +137,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .stats__grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{padding:34px 26px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:none}
-.stat__v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(19px,2vw,27px);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.stat__v{font-family:"Roboto Mono",monospace;font-weight:700;font-size:clamp(19px,2vw,27px);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .stat__l{font-size:13.5px;color:var(--olive);margin-top:8px;line-height:1.45}
 @media (max-width:860px){.stats__grid{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:none}.stat__v{white-space:normal;font-size:20px}}
 
@@ -145,7 +145,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .steps__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
 .step{padding:34px 28px;background:var(--paper)}
 .step + .step{border-left:1px solid var(--line-strong)}
-.step__n{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--olive);letter-spacing:.12em;margin-bottom:16px}
+.step__n{font-family:"Roboto Mono",monospace;font-size:13px;font-weight:700;color:var(--olive);letter-spacing:.12em;margin-bottom:16px}
 .step h3{font-size:22px;margin-bottom:10px}
 .step p{font-size:15.5px;color:var(--olive)}
 @media (max-width:860px){.steps__grid{grid-template-columns:1fr}.step + .step{border-left:none;border-top:1px solid var(--line-strong)}}
@@ -155,7 +155,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .pay{padding:30px 28px;border-top:1px solid rgba(247,255,228,.18)}
 .pay:nth-child(even){border-left:1px solid rgba(247,255,228,.18)}
 .pay:nth-child(-n+2){border-top:none}
-.pay__v{font-family:"JetBrains Mono",monospace;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--accent)}
+.pay__v{font-family:"Roboto Mono",monospace;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--accent)}
 .pay__l{margin-top:8px;font-size:15px;color:#cfd8a8}
 .pay__note{margin-top:26px;font-size:13.5px;color:#9aa97a;max-width:70ch}
 .pay__cta{margin-top:36px}
@@ -184,7 +184,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .checklist li::after{content:"";position:absolute;left:6px;top:19px;width:7px;height:4px;border-left:2px solid var(--olive);border-bottom:2px solid var(--olive);transform:rotate(-45deg)}
 .req{list-style:none}
 .req li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:14px}
-.req li b{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--olive);font-weight:600;flex:none;padding-top:3px}
+.req li b{font-family:"Roboto Mono",monospace;font-size:13px;color:var(--olive);font-weight:600;flex:none;padding-top:3px}
 @media (max-width:860px){.docs__grid{grid-template-columns:1fr}}
 
 /* ── FAQ ───────────────────────────────── */
@@ -198,7 +198,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--olive)}
 .faq summary::after{
-  content:"+";font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:400;color:var(--olive);
+  content:"+";font-family:"Roboto Mono",monospace;font-size:24px;font-weight:400;color:var(--olive);
   transition:transform .25s;flex:none;
 }
 .faq details[open] summary::after{transform:rotate(45deg)}
