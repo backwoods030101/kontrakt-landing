@@ -66,18 +66,18 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;font-size:15px;color:var(--olive);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s,color .2s}
 .nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
-.header__phone{font-family:"Roboto Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.header__phone{font-family:"Roboto Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;
+  padding:7px 14px;border:1px solid rgba(31,38,17,.35);border-radius:var(--radius);background:var(--paper)} /* рамка у номера и на десктопе */
 .btn.header__cta{margin-left:6px;padding:6px 16px;min-height:42px;font-size:14px;line-height:1.08}
 .header__cta span{display:block;text-align:center} /* «Оставить» над «заявку» */
 @media (max-width:860px){
   .nav{display:none}
   .header__in{flex-wrap:wrap;row-gap:6px;align-content:center;padding:8px 0 10px}
-  .btn.header__cta{padding:8px 14px;font-size:13px;min-height:40px}
-  .header__phone{ /* номер в рамке, отдельной строкой под брендом и кнопкой */
-    order:5;flex:1 1 100%;display:block;margin-top:2px;padding:6px 14px;
-    border:1px solid rgba(31,38,17,.35);border-radius:999px;background:var(--paper);
-    text-align:center;font-size:13px;
+  .brand{flex:1 1 100%;margin-left:6px} /* бренд на своей строке, чуть правее от края */
+  .header__phone{ /* номер в прямоугольной рамке, слева от кнопки */
+    order:5;flex:0 1 auto;margin-left:6px;padding:8px 12px;font-size:13px;
   }
+  .btn.header__cta{order:6;margin-left:auto;padding:8px 14px;font-size:13px;min-height:40px}
   section[id]{scroll-margin-top:116px} /* шапка на мобильном выше: две строки */
 }
 @media (max-width:480px){.header .wrap{padding:0 12px}.header__in{gap:12px}.brand{font-size:15px}.brand small{display:none}.btn.header__cta{padding:6px 12px;font-size:12.5px}.header__phone{font-size:12px}}
