@@ -189,3 +189,10 @@ document.querySelectorAll('.lead-form').forEach(function (form) {
 /* ── Текущий год в футере ─────────────────────────────────────────── */
 var yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+/* ── Фоновое видео: если у пользователя включено «уменьшить движение»
+   в системе, не проигрываем ролик (останется постер-кадр). ────────── */
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var bgVideo = document.querySelector('.hero__bg');
+  if (bgVideo) { bgVideo.removeAttribute('autoplay'); bgVideo.pause(); }
+}

@@ -95,7 +95,15 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .hero .wrap{position:relative;z-index:1}
 .hero__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
 .hero h1{font-size:clamp(34px,5.4vw,60px);margin:0 0 18px}
-.hero h1 .hl{color:var(--accent)}
+.hero h1 .hl{color:var(--accent);white-space:nowrap} /* сумма всегда целиком, в одну строку */
+.hero__bg{ /* видеофон под контентом первого экрана */
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.3;z-index:0;pointer-events:none;
+}
+.hero::before{ /* вуаль поверх видео: текст читается на светлых кадрах */
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(31,38,17,.62),rgba(31,38,17,.3) 55%,rgba(31,38,17,.58));
+}
 .hero__sub{font-size:19px;color:#cfd8a8;max-width:46ch;margin-bottom:26px}
 .hero__chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 .hero__chips li{
@@ -246,11 +254,14 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 
 <!-- ═══════════ ПЕРВЫЙ ЭКРАН ═══════════ -->
 <section class="hero" id="top">
+  <video class="hero__bg" autoplay muted loop playsinline preload="metadata" poster="./assets/img/hero-poster.jpg" aria-hidden="true">
+    <source src="./assets/video/hero.mp4" type="video/mp4">
+  </video>
   <div class="wrap">
     <div class="hero__grid">
       <div>
         <p class="eyebrow">Военная служба по контракту · Чувашия и Марий Эл</p>
-        <h1>Служба по контракту: довольствие <span class="hl">210 000&nbsp;₽</span> в месяц</h1>
+        <h1>Служба по контракту: довольствие <span class="hl">210&#160;000&#160;₽</span> в месяц</h1>
         <p class="hero__sub">Помогаем выбрать специальность, собрать документы и пройти оформление. Должность фиксируется в отношении к воинской части — вы заранее знаете, кем и где будете служить.</p>
         <ul class="hero__chips">
           <li>ДОЛЖНОСТЬ — В ОТНОШЕНИИ К ЧАСТИ</li>
