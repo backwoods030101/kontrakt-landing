@@ -46,6 +46,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--olive-2);outline-offset:2px}
 button{cursor:pointer;font:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section[id]{scroll-margin-top:72px} /* якоря: липкая шапка не перекрывает заголовок блока */
 h1,h2,h3{line-height:1.06;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
 h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .section{padding:96px 0}
@@ -318,7 +319,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 <!-- ═══════════ ЦИФРЫ ═══════════ -->
 <!-- Цифры внесены по брифу клиента: довольствие 210 000 ₽/мес,
      единовременная выплата от 2 100 000 до 4 000 000 ₽ -->
-<section class="stats" aria-label="Ключевые условия">
+<section class="stats" id="stats" aria-label="Ключевые условия">
   <div class="wrap stats__grid">
     <div class="stat"><div class="stat__v">210 000 ₽</div><div class="stat__l">ежемесячное денежное довольствие</div></div>
     <div class="stat"><div class="stat__v">до 4 000 000 ₽</div><div class="stat__l">единовременная выплата — от 2 100 000 ₽, зависит от региона и специальности</div></div>
