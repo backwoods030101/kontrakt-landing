@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оператор БПЛА по контракту — единовременная выплата от 4 000 000 ₽</title>
+<meta name="description" content="Оператор БПЛА по контракту: единовременная выплата от 4 000 000 ₽, обучение с нуля в учебном центре, должность в отношении к воинской части. Оставьте заявку — перезвоним за 30 минут.">
+<!--
+  Подстраничка специальности лендинга «Служба по контракту» — отдельная кампания Яндекс Директа.
+  Стили и скрипты общие с главной страницей (index.html, src/main.js).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Палитра: светлый оливково-кремовый фон, тёмно-оливковые секции, один сигнальный акцент */
+  --bg: #f7ffe4;
+  --paper: #fdfff2;
+  --ink: #1f2611;
+  --olive: #5C693D;
+  --olive-2: #778652;
+  --accent: #c4c800;
+  --line: rgba(31,38,17,.22);
+  --line-strong: #1f2611;
+  --muted: #6b7256;
+  --error: #b3341f;
+  --radius: 4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive-2);outline-offset:2px}
+button{cursor:pointer;font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section[id]{scroll-margin-top:72px} /* якоря: липкая шапка не перекрывает заголовок блока */
+h1,h2,h3{line-height:1.06;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
+.section{padding:96px 0}
+.section--dark{background:var(--ink);color:#f2f5da}
+.section--dark :focus-visible{outline-color:var(--accent)}
+.eyebrow{font-family:"Roboto Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
+.section--dark .eyebrow{color:#aab87e}
+.lead{font-size:19px;max-width:62ch;color:var(--olive)}
+.section--dark .lead{color:#cfd8a8}
+
+/* ── Шапка ─────────────────────────────── */
+.header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.header .wrap{max-width:1240px} /* шапка шире контентной колонки: меню в одну строку */
+.header__in{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:"Roboto Mono",monospace;font-size:10.5px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;color:var(--olive);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s,color .2s}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.header__phone{font-family:"Roboto Mono",monospace;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;
+  padding:7px 14px;border:1px solid rgba(31,38,17,.35);border-radius:var(--radius);background:var(--paper)} /* рамка у номера и на десктопе */
+.btn.header__cta{margin-left:6px;padding:6px 16px;min-height:42px;font-size:14px;line-height:1.08}
+.header__cta span{display:block;text-align:center} /* «Оставить» над «заявку» */
+@media (max-width:860px){
+  .nav{display:none}
+  .header__in{flex-wrap:nowrap;gap:8px;min-height:56px;padding:6px 0} /* компактная шапка в одну строку */
+  .brand{margin-left:6px;margin-right:auto;font-size:14px} /* бренд слева, чуть правее от края */
+  .brand small{display:none}
+  .header__phone{ /* номер в прямоугольной рамке, слева от кнопки */
+    flex:none;margin-left:0;padding:6px 10px;font-size:11.5px;
+  }
+  .btn.header__cta{margin-left:0;padding:5px 10px;font-size:11.5px;min-height:36px}
+  section[id]{scroll-margin-top:68px} /* шапка на мобильном ниже: одна строка */
+}
+@media (max-width:480px){.header .wrap{padding:0 8px}.header__in{gap:5px}.brand{margin-left:4px;font-size:13px}.btn.header__cta{padding:4px 8px;font-size:10.5px}.header__phone{font-size:10.5px;padding:5px 8px}}
+@media (max-width:360px){.header .wrap{padding:0 6px}.header__in{gap:4px}.brand{margin-left:0;font-size:12px}.header__phone{font-size:9.5px;padding:3px 6px}.btn.header__cta{font-size:10px;padding:3px 6px}}
+
+/* ── Кнопки ─────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 26px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--accent);color:var(--ink);font-weight:700;font-size:16px;
+  text-decoration:none;transition:background .2s,color .2s,transform .15s;
+  min-height:52px;
+}
+.btn:hover{background:var(--ink);color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bg)}
+.btn--block{width:100%}
+
+/* ── Первый экран ──────────────────────── */
+.hero{background:var(--ink);color:#f2f5da;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::after{ /* деликатная сетка-«табель» поверх тёмного фона */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(247,255,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,255,228,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin:0 0 18px}
+.hero h1 .hl{color:var(--accent);white-space:nowrap} /* сумма всегда целиком, в одну строку */
+.hero__bg{ /* видеофон под контентом первого экрана */
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.3;z-index:0;pointer-events:none;
+}
+.hero::before{ /* вуаль поверх видео: текст читается на светлых кадрах */
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(31,38,17,.62),rgba(31,38,17,.3) 55%,rgba(31,38,17,.58));
+}
+.hero__sub{font-size:19px;color:#cfd8a8;max-width:46ch;margin-bottom:26px}
+.hero__chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.hero__chips li{
+  font-family:"Roboto Mono",monospace;font-size:12.5px;letter-spacing:.06em;
+  border:1px solid rgba(247,255,228,.35);border-radius:999px;padding:8px 14px;color:#dfe7bd;
+}
+.hero__meta{margin-top:34px;font-family:"Roboto Mono",monospace;font-size:12.5px;color:#9aa97a;letter-spacing:.04em}
+
+/* Карточка формы */
+.form-card{
+  background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);
+  border-radius:var(--radius);padding:28px;
+}
+.form-card__title{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.form-card__sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-family:"Roboto Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
+.field input{
+  width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  transition:border-color .2s;
+}
+.field input:focus{border-color:var(--olive);outline:none}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.field__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-card .btn{margin-top:6px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--olive);flex:none}
+.consent a{color:var(--olive);text-decoration:underline}
+.form-ok{display:none;text-align:center;padding:32px 8px}
+.form-ok.is-visible{display:block}
+.form-ok__t{font-size:22px;font-weight:800;margin:14px 0 6px}
+.form-ok__s{font-size:15px;color:var(--muted)}
+.form-ok__mark{width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:40px}}
+
+/* ── Цифры (моноширинная «табель») ─────── */
+.stats{border-bottom:1px solid var(--line)}
+.stats__grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat__v{font-family:"Roboto Mono",monospace;font-weight:700;font-size:clamp(19px,2vw,27px);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.stat__l{font-size:13.5px;color:var(--olive);margin-top:8px;line-height:1.45}
+@media (max-width:860px){.stats__grid{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:none}.stat__v{white-space:normal;font-size:20px}}
+@media (max-width:400px){.stats__grid{grid-template-columns:1fr}.stat:nth-child(n){border-left:none;border-top:1px solid var(--line)}.stat:nth-child(1){border-top:none}} /* на узких экранах цифры одной колонкой, без переполнения */
+
+/* ── Шаги ──────────────────────────────── */
+.steps__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
+.step{padding:34px 28px;background:var(--paper)}
+.step + .step{border-left:1px solid var(--line-strong)}
+.step__n{font-family:"Roboto Mono",monospace;font-size:13px;font-weight:700;color:var(--olive);letter-spacing:.12em;margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:10px}
+.step p{font-size:15.5px;color:var(--olive)}
+@media (max-width:860px){.steps__grid{grid-template-columns:1fr}.step + .step{border-left:none;border-top:1px solid var(--line-strong)}}
+
+/* ── Выплаты ───────────────────────────── */
+.pay__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:40px;border:1px solid rgba(247,255,228,.35);border-radius:var(--radius);overflow:hidden}
+.pay{padding:30px 28px;border-top:1px solid rgba(247,255,228,.18)}
+.pay:nth-child(even){border-left:1px solid rgba(247,255,228,.18)}
+.pay:nth-child(-n+2){border-top:none}
+.pay__v{font-family:"Roboto Mono",monospace;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--accent)}
+.pay__l{margin-top:8px;font-size:15px;color:#cfd8a8}
+.pay__note{margin-top:26px;font-size:13.5px;color:#9aa97a;max-width:70ch}
+.pay__cta{margin-top:36px}
+@media (max-width:720px){.pay__grid{grid-template-columns:1fr}.pay:nth-child(even){border-left:none}.pay:nth-child(2){border-top:1px solid rgba(247,255,228,.18)}}
+
+/* ── Специальности ─────────────────────── */
+.specs__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.spec{border-top:2px solid var(--line-strong);padding-top:18px}
+.spec h3{font-size:19px;margin-bottom:8px}
+.spec p{font-size:14.5px;color:var(--olive)}
+/* Карточки специальностей: с фото и текстовые — единый стиль */
+.spec--img,.spec--txt{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);padding-top:0;overflow:hidden}
+.spec--img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line-strong);transition:transform .45s ease}
+.spec--img:hover img{transform:scale(1.03)}
+.spec--img .spec__body,.spec--txt{padding:20px 22px 24px}
+.fix{
+  margin-top:56px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--paper);padding:36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+}
+.fix h3{font-size:clamp(20px,2.6vw,28px);margin-bottom:10px}
+.fix p{font-size:15.5px;color:var(--olive);max-width:58ch}
+@media (max-width:860px){.specs__grid{grid-template-columns:1fr 1fr}.fix{grid-template-columns:1fr}}
+@media (max-width:560px){.specs__grid{grid-template-columns:1fr}}
+
+/* ── Документы ─────────────────────────── */
+.docs__grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.docs h3{font-size:20px;margin-bottom:14px}
+.checklist{list-style:none}
+.checklist li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.checklist li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;border:2px solid var(--olive);border-radius:2px}
+.checklist li::after{content:"";position:absolute;left:6px;top:19px;width:7px;height:4px;border-left:2px solid var(--olive);border-bottom:2px solid var(--olive);transform:rotate(-45deg)}
+.req{list-style:none}
+.req li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:14px}
+.req li b{font-family:"Roboto Mono",monospace;font-size:13px;color:var(--olive);font-weight:600;flex:none;padding-top:3px}
+@media (max-width:860px){.docs__grid{grid-template-columns:1fr}}
+
+/* ── FAQ ───────────────────────────────── */
+.faq{margin-top:40px;border-bottom:2px solid var(--line-strong)}
+.faq details{border-top:2px solid var(--line-strong)}
+.faq summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:72px;padding:18px 4px;font-size:clamp(17px,2vw,21px);font-weight:700;cursor:pointer;
+  transition:color .2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--olive)}
+.faq summary::after{
+  content:"+";font-family:"Roboto Mono",monospace;font-size:24px;font-weight:400;color:var(--olive);
+  transition:transform .25s;flex:none;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 4px 24px;max-width:72ch;color:var(--olive);font-size:16px}
+
+/* ── Финальная форма ───────────────────── */
+.final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.final__disclaimer{margin-top:26px;padding-top:20px;border-top:1px solid rgba(247,255,228,.25);font-size:13.5px;color:#9aa97a;max-width:52ch}
+@media (max-width:900px){.final .wrap{grid-template-columns:1fr}}
+
+/* ── Футер ─────────────────────────────── */
+.footer{background:var(--ink);color:#9aa97a;border-top:1px solid rgba(247,255,228,.2);padding:40px 0;font-size:13.5px}
+.footer__in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:baseline;justify-content:space-between}
+.footer a{color:#cfd8a8;text-decoration:underline}
+.footer .mono{font-size:12px;letter-spacing:.06em}
+
+/* ── Триколор РФ: деликатный колышущийся фон на блоках после hero ── */
+.tricolor{position:relative;overflow:hidden}
+.tricolor::before{
+  content:"";position:absolute;inset:-12%;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff 0 33.34%,#0039a6 33.34% 66.67%,#d52b1e 66.67% 100%);
+  filter:url(#flagWave);opacity:.17;
+}
+.tricolor.section--dark::before{opacity:.3}
+.tricolor>.wrap{position:relative;z-index:1}
+/* Фото должности на подстраничках специальностей */
+.duty-img{border:1px solid var(--line-strong);border-radius:var(--radius);width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-top:40px}
+a.spec{text-decoration:none;color:inherit;display:block}
+a.spec:hover img{transform:scale(1.03)}
+
+/* ── Анимации появления: строгие, один раз, без зацикливания ── */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+/* Подчёркивание ключевых цифр-преимуществ: линия дорисовывается при появлении */
+.stat__v,.pay__v{position:relative}
+.stat__v::after,.pay__v::after{
+  content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:left center;
+  transition:transform .55s cubic-bezier(.2,.6,.2,1) .25s;
+}
+.stat.is-in .stat__v::after,.pay.is-in .pay__v::after{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG-фильтр «волна» для триколора: колыхание ткани, останавливается при prefers-reduced-motion -->
+<svg id="flagWaveDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="flagWave" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="n">
+      <animate attributeName="baseFrequency" dur="9s" values="0.012 0.028;0.016 0.036;0.012 0.028" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ═══════════ ШАПКА ═══════════ -->
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html">Служба по контракту<small>официальное оформление</small></a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="index.html">Главная</a>
+      <a href="#about">О должности</a>
+      <a href="#payouts">Выплаты</a>
+      <a href="#steps">Как оформиться</a>
+      <a href="index.html#specs">Все специальности</a>
+    </nav>
+    <a class="header__phone" href="tel:+79256349414">+7 925 634-94-14</a>
+    <a class="btn header__cta" href="#lead"><span>Оставить<br>заявку</span></a>
+  </div>
+</header>
+
+<!-- ═══════════ ПЕРВЫЙ ЭКРАН ═══════════ -->
+<section class="hero" id="top">
+  <video class="hero__bg" autoplay muted loop playsinline preload="metadata" poster="./assets/img/hero-poster.jpg" aria-hidden="true">
+    <source src="./assets/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <p class="eyebrow" data-reveal>Военная служба по контракту · Чувашия и Марий Эл</p>
+        <h1 data-reveal>Оператор БПЛА по контракту: единовременная выплата <span class="hl">от&#160;4&#160;000&#160;000&#160;₽</span></h1>
+        <p class="hero__sub" data-reveal>Управление беспилотными летательными аппаратами: разведка, наблюдение, FPV. Опыт не обязателен — подготовка проводится в учебном центре после оформления.</p>
+        <ul class="hero__chips">
+          <li data-reveal>ДОЛЖНОСТЬ — В ОТНОШЕНИИ К ЧАСТИ</li>
+          <li data-reveal>ОБУЧЕНИЕ С НУЛЯ</li>
+          <li data-reveal>ВЫПЛАТА ОТ 4 000 000 ₽</li>
+        </ul>
+        <p class="hero__meta" data-reveal>Консультация бесплатно · На связи круглосуточно — перезвоним в течение 30 минут</p>
+      </div>
+
+      <div class="form-card" data-reveal>
+        <form class="lead-form" novalidate>
+          <p class="form-card__title">Получить консультацию</p>
+          <p class="form-card__sub">Ответим, подходите ли вы на должность, и расскажем про условия в вашем регионе</p>
+          <div class="field">
+            <label for="name-hero">Имя</label>
+            <input id="name-hero" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          </div>
+          <div class="field">
+            <label for="phone-hero">Телефон *</label>
+            <input id="phone-hero" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field__row">
+            <div class="field">
+              <label for="age-hero">Возраст</label>
+              <input id="age-hero" name="age" type="number" inputmode="numeric" min="18" max="62" placeholder="30">
+            </div>
+            <div class="field">
+              <label for="city-hero">Город</label>
+              <input id="city-hero" name="city" type="text" autocomplete="address-level2" placeholder="Ваш город">
+            </div>
+          </div>
+          <div class="field">
+            <label for="spec-hero">Специальность</label>
+            <input id="spec-hero" name="specialty" type="text" value="Оператор БПЛА">
+          </div>
+          <button class="btn btn--block" type="submit">Получить консультацию</button>
+          <label class="consent">
+            <input type="checkbox" name="consent" checked required>
+            <span>Нажимая кнопку, вы даёте согласие на обработку персональных данных в соответствии с <a href="policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+          </label>
+        </form>
+        <div class="form-ok" role="status">
+          <div class="form-ok__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.5 5.5L20 6.5" stroke="#1f2611" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="form-ok__t">Заявка отправлена</p>
+          <p class="form-ok__s">Перезвоним в течение 30 минут — на связи круглосуточно</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ЦИФРЫ ═══════════ -->
+<section class="stats tricolor" id="stats" aria-label="Ключевые условия">
+  <div class="wrap stats__grid">
+    <div class="stat" data-reveal><div class="stat__v">от 4 000 000 ₽</div><div class="stat__l">единовременная выплата при заключении контракта — зависит от региона</div></div>
+    <div class="stat" data-reveal><div class="stat__v">обучение с нуля</div><div class="stat__l">опыт пилотирования не обязателен — готовят в учебном центре после оформления</div></div>
+    <div class="stat" data-reveal><div class="stat__v">до 62 лет</div><div class="stat__l">возраст кандидата — каждый случай разбираем индивидуально</div></div>
+    <div class="stat" data-reveal><div class="stat__v">круглосуточно</div><div class="stat__l">принимаем заявки и перезваниваем — без выходных</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ О ДОЛЖНОСТИ ═══════════ -->
+<section class="section tricolor" id="about">
+  <div class="wrap">
+    <p class="eyebrow">О должности</p>
+    <h2>Должность: оператор БПЛА</h2>
+    <p class="lead">Операторы беспилотников — самая запрашиваемая специальность современной армии. Подготовку проходят все кандидаты, даже без опыта пилотирования.</p>
+    <img class="duty-img" src="./assets/img/drone.jpg" alt="Оператор управляет беспилотным летательным аппаратом в поле" width="960" height="537" loading="lazy">
+    <div class="docs__grid">
+      <div>
+        <h3>Чем предстоит заниматься</h3>
+        <ul class="checklist">
+          <li>Пилотирование разведывательных и FPV-дронов</li>
+          <li>Ведение воздушной разведки и наблюдения</li>
+          <li>Подготовка, настройка и техническое обслуживание БПЛА</li>
+          <li>Анализ полученных данных и передача координат</li>
+          <li>Работа в составе расчёта беспилотных комплексов</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Требования к кандидату</h3>
+        <ul class="req">
+          <li><b>01</b>Возраст от 18 до 62 лет</li>
+          <li><b>02</b>Гражданство Российской Федерации</li>
+          <li><b>03</b>Опыт пилотирования не обязателен — обучение с нуля</li>
+          <li><b>04</b>Внимательность, хорошая реакция и техническая грамотность</li>
+          <li><b>05</b>Годность по состоянию здоровья — определяется военно-врачебной комиссией</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ВЫПЛАТЫ ═══════════ -->
+<section class="section section--dark tricolor" id="payouts">
+  <div class="wrap">
+    <p class="eyebrow">Выплаты и довольствие</p>
+    <h2>Что вы получаете по контракту</h2>
+    <p class="lead">Суммы зависят от региона оформления и выбранной должности. На консультации назовём точные цифры для вашей ситуации.</p>
+    <div class="pay__grid">
+      <div class="pay" data-reveal><div class="pay__v">от 4 000 000 ₽</div><div class="pay__l">Единовременная выплата при заключении контракта — сумма зависит от региона подписания и специальности кандидата.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Довольствие — ежемесячно</div><div class="pay__l">Денежное довольствие: оклад по воинской должности и званию плюс надбавки. Выплачивается с первого месяца службы.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Жильё, проезд, питание</div><div class="pay__l">Бесплатный проезд к месту службы, проживание и питание на время переезда. Служебное жильё или компенсация найма.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Соцпакет и пенсия</div><div class="pay__l">Медицинское обеспечение, страховые гарантии, льготная военная пенсия, дополнительные гарантии семье.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Обучение профессии</div><div class="pay__l">Подготовка оператора БПЛА в учебном центре после оформления. Навык востребован и после службы — на гражданке.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Должность — в отношении к части</div><div class="pay__l">Оформляем отношение к воинской части Центрального или Южного военного округа с указанием должности — до подписания контракта.</div></div>
+    </div>
+    <p class="pay__note">* Точные суммы зависят от региона, должности и условий контракта. Все выплаты подтверждаются в официальном порядке при оформлении.</p>
+    <div class="pay__cta">
+      <a class="btn" href="#lead">Узнать выплаты в моём регионе</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ КАК ОФОРМИТЬСЯ ═══════════ -->
+<section class="section tricolor" id="steps">
+  <div class="wrap">
+    <p class="eyebrow">Порядок обращения</p>
+    <h2>Как оформиться: три понятных шага</h2>
+    <p class="lead">Никакой сложной бюрократии на старте: вы оставляете заявку, мы объясняем условия и помогаем с документами. Решение принимаете вы — спокойно и после консультации.</p>
+    <div class="steps__grid">
+      <div class="step" data-reveal>
+        <p class="step__n">ШАГ 01</p>
+        <h3>Заявка — 2 минуты</h3>
+        <p>Оставьте имя, телефон, возраст и город. Этого достаточно, чтобы специалист подготовился к разговору по вашей ситуации.</p>
+      </div>
+      <div class="step" data-reveal>
+        <p class="step__n">ШАГ 02</p>
+        <h3>Консультация</h3>
+        <p>Перезваниваем, отвечаем на вопросы: выплаты по вашему региону, специальности, требования, сроки. Должность фиксируем в отношении к воинской части ЦВО или ЮВО.</p>
+      </div>
+      <div class="step" data-reveal>
+        <p class="step__n">ШАГ 03</p>
+        <h3>Документы и оформление</h3>
+        <p>Даём точный список документов, помогаем собрать и сопровождаем на каждом этапе — до подписания контракта с фиксированной должностью.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ФИНАЛЬНАЯ ФОРМА ═══════════ -->
+<section class="section section--dark final tricolor" id="lead">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Заявка на консультацию</p>
+      <h2>Узнайте свои условия — до решения</h2>
+      <p class="lead">Оставьте контакты: специалист перезвонит, ответит на вопросы и назовёт точные условия для вашего региона. Консультация ни к чему не обязывает.</p>
+      <p class="final__disclaimer">Служба по контракту — серьёзное и осознанное решение. Мы не даём обещаний, которые не можем подтвердить: итоговые условия и суммы выплат подтверждаются в официальном порядке при оформлении.</p>
+    </div>
+    <div class="form-card" data-reveal>
+      <form class="lead-form" novalidate>
+        <p class="form-card__title">Оставить заявку</p>
+        <p class="form-card__sub">Перезвоним в течение 30 минут — на связи круглосуточно</p>
+        <div class="field">
+          <label for="name-final">Имя</label>
+          <input id="name-final" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="phone-final">Телефон *</label>
+          <input id="phone-final" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="field__row">
+          <div class="field">
+            <label for="age-final">Возраст</label>
+            <input id="age-final" name="age" type="number" inputmode="numeric" min="18" max="62" placeholder="30">
+          </div>
+          <div class="field">
+            <label for="city-final">Город</label>
+            <input id="city-final" name="city" type="text" autocomplete="address-level2" placeholder="Ваш город">
+          </div>
+        </div>
+        <div class="field">
+          <label for="spec-final">Специальность — гражданская или воинская</label>
+          <input id="spec-final" name="specialty" type="text" value="Оператор БПЛА">
+        </div>
+        <button class="btn btn--block" type="submit">Оставить заявку</button>
+        <label class="consent">
+          <input type="checkbox" name="consent" checked required>
+          <span>Нажимая кнопку, вы даёте согласие на обработку персональных данных в соответствии с <a href="policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+        </label>
+      </form>
+      <div class="form-ok" role="status">
+        <div class="form-ok__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.5 5.5L20 6.5" stroke="#1f2611" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="form-ok__t">Заявка отправлена</p>
+        <p class="form-ok__s">Перезвоним в течение 30 минут — на связи круглосуточно</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ФУТЕР ═══════════ -->
+<footer class="footer">
+  <div class="wrap footer__in">
+    <!-- ЗАМЕНИТЬ: реквизиты организации из брифа (наименование, ИНН, ОГРН, адрес) -->
+    <span class="mono">© <span id="year">2026</span> · Наименование организации · ИНН — · ОГРН —</span>
+    <span class="mono">Информация носит справочный характер, не является публичной офертой</span>
+    <a href="policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<script src="./src/main.js" defer></script>
+</body>
+</html>
