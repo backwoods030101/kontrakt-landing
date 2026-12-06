@@ -256,3 +256,11 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }, { threshold: 0.15 });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+/* ── Триколор: при «уменьшить движение» останавливаем колыхание флага ── */
+(function () {
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) return;
+  var flagSvg = document.getElementById('flagWaveDefs');
+  if (flagSvg && typeof flagSvg.pauseAnimations === 'function') flagSvg.pauseAnimations();
+})();

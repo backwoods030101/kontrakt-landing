@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Служба по контракту — официальное оформление, выплаты до 4 000 000 ₽</title>
-<meta name="description" content="Служба по контракту: денежное довольствие 210 000 ₽/мес, единовременная выплата от 2 100 000 до 4 000 000 ₽, специальность по навыкам, отношение к воинской части с указанием должности. Оставьте заявку — ответим на все вопросы.">
+<title>Служба по контракту — официальное оформление, единовременная выплата от 4 000 000 ₽</title>
+<meta name="description" content="Служба по контракту: единовременная выплата от 4 000 000 ₽ при заключении контракта, специальность по навыкам, должность в отношении к воинской части. Оставьте заявку — ответим на все вопросы.">
 <!--
   ═══════════════════════════════════════════════════════════════════
   ЛЕНДИНГ «СЛУЖБА ПО КОНТРАКТУ» — трафик из Яндекс Директа
@@ -242,6 +242,20 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 .footer a{color:#cfd8a8;text-decoration:underline}
 .footer .mono{font-size:12px;letter-spacing:.06em}
 
+/* ── Триколор РФ: деликатный колышущийся фон на блоках после hero ── */
+.tricolor{position:relative;overflow:hidden}
+.tricolor::before{
+  content:"";position:absolute;inset:-12%;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff 0 33.34%,#0039a6 33.34% 66.67%,#d52b1e 66.67% 100%);
+  filter:url(#flagWave);opacity:.17;
+}
+.tricolor.section--dark::before{opacity:.3}
+.tricolor>.wrap{position:relative;z-index:1}
+/* Фото должности на подстраничках специальностей */
+.duty-img{border:1px solid var(--line-strong);border-radius:var(--radius);width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-top:40px}
+a.spec{text-decoration:none;color:inherit;display:block}
+a.spec:hover img{transform:scale(1.03)}
+
 /* ── Анимации появления: строгие, один раз, без зацикливания ── */
 [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
@@ -261,6 +275,16 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </style>
 </head>
 <body>
+
+<!-- SVG-фильтр «волна» для триколора: колыхание ткани, останавливается при prefers-reduced-motion -->
+<svg id="flagWaveDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="flagWave" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="n">
+      <animate attributeName="baseFrequency" dur="9s" values="0.012 0.028;0.016 0.036;0.012 0.028" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <!-- ═══════════ ШАПКА ═══════════ -->
 <header class="header">
@@ -287,12 +311,12 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
     <div class="hero__grid">
       <div>
         <p class="eyebrow" data-reveal>Военная служба по контракту · Чувашия и Марий Эл</p>
-        <h1 data-reveal>Служба по контракту: довольствие <span class="hl">210&#160;000&#160;₽</span> в месяц</h1>
+        <h1 data-reveal>Служба по контракту: единовременная выплата <span class="hl">от&#160;4&#160;000&#160;000&#160;₽</span></h1>
         <p class="hero__sub" data-reveal>Помогаем выбрать специальность, собрать документы и пройти оформление. Должность фиксируется в отношении к воинской части — вы заранее знаете, кем и где будете служить.</p>
         <ul class="hero__chips">
           <li data-reveal>ДОЛЖНОСТЬ — В ОТНОШЕНИИ К ЧАСТИ</li>
           <li data-reveal>СПЕЦИАЛЬНОСТЬ ПО ВАШИМ НАВЫКАМ</li>
-          <li data-reveal>ВЫПЛАТА ДО 4 000 000 ₽</li>
+          <li data-reveal>ВЫПЛАТА ОТ 4 000 000 ₽</li>
         </ul>
         <p class="hero__meta" data-reveal>Консультация бесплатно · На связи круглосуточно — перезвоним в течение 30 минут</p>
       </div>
@@ -342,19 +366,19 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ ЦИФРЫ ═══════════ -->
-<!-- Цифры внесены по брифу клиента: довольствие 210 000 ₽/мес,
-     единовременная выплата от 2 100 000 до 4 000 000 ₽ -->
-<section class="stats" id="stats" aria-label="Ключевые условия">
+<!-- Цифры актуализированы по решению пользователя 2026-12-06:
+     вместо довольствия 210 000 ₽/мес — единовременная выплата от 4 000 000 ₽ -->
+<section class="stats tricolor" id="stats" aria-label="Ключевые условия">
   <div class="wrap stats__grid">
-    <div class="stat" data-reveal><div class="stat__v">210 000 ₽</div><div class="stat__l">ежемесячное денежное довольствие</div></div>
-    <div class="stat" data-reveal><div class="stat__v">до 4 000 000 ₽</div><div class="stat__l">единовременная выплата — от 2 100 000 ₽, зависит от региона и специальности</div></div>
+    <div class="stat" data-reveal><div class="stat__v">от 4 000 000 ₽</div><div class="stat__l">единовременная выплата при заключении контракта — зависит от региона и специальности</div></div>
+    <div class="stat" data-reveal><div class="stat__v">должность заранее</div><div class="stat__l">фиксируется в отношении к воинской части — до подписания контракта</div></div>
     <div class="stat" data-reveal><div class="stat__v">до 62 лет</div><div class="stat__l">возраст кандидата — помогаем и при проблемах со здоровьем, и с судимостью</div></div>
     <div class="stat" data-reveal><div class="stat__v">круглосуточно</div><div class="stat__l">принимаем заявки и перезваниваем — без выходных</div></div>
   </div>
 </section>
 
 <!-- ═══════════ КАК ОФОРМИТЬСЯ ═══════════ -->
-<section class="section" id="steps">
+<section class="section tricolor" id="steps">
   <div class="wrap">
     <p class="eyebrow">Порядок обращения</p>
     <h2>Как оформиться: три понятных шага</h2>
@@ -380,14 +404,14 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ ВЫПЛАТЫ ═══════════ -->
-<section class="section section--dark" id="payouts">
+<section class="section section--dark tricolor" id="payouts">
   <div class="wrap">
     <p class="eyebrow">Выплаты и льготы</p>
     <h2>Что вы получаете по контракту</h2>
     <p class="lead">Суммы зависят от региона оформления и выбранной должности. На консультации назовём точные цифры для вашей ситуации.</p>
     <div class="pay__grid">
-      <div class="pay" data-reveal><div class="pay__v">210 000 ₽ / мес</div><div class="pay__l">Денежное довольствие: оклад по должности, воинскому званию и надбавки. Выплачивается с первого месяца службы.</div></div>
-      <div class="pay" data-reveal><div class="pay__v">от 2 100 000 до 4 000 000 ₽</div><div class="pay__l">Единовременная выплата при заключении контракта — сумма зависит от региона подписания и специальности кандидата.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">от 4 000 000 ₽</div><div class="pay__l">Единовременная выплата при заключении контракта — сумма зависит от региона подписания и специальности кандидата.</div></div>
+      <div class="pay" data-reveal><div class="pay__v">Довольствие — ежемесячно</div><div class="pay__l">Денежное довольствие: оклад по воинской должности и званию плюс надбавки. Выплачивается с первого месяца службы.</div></div>
       <div class="pay" data-reveal><div class="pay__v">Жильё, проезд, питание</div><div class="pay__l">Бесплатный проезд к месту службы, проживание и питание на время переезда. Служебное жильё или компенсация найма.</div></div>
       <div class="pay" data-reveal><div class="pay__v">Соцпакет и пенсия</div><div class="pay__l">Медицинское обеспечение, страховые гарантии, льготная военная пенсия, дополнительные гарантии семье.</div></div>
       <div class="pay" data-reveal><div class="pay__v">Должность — в отношении к части</div><div class="pay__l">Оформляем отношение к воинской части Центрального и Южного военных округов с указанием вашей должности — до подписания контракта.</div></div>
@@ -401,24 +425,24 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ СПЕЦИАЛЬНОСТИ ═══════════ -->
-<section class="section" id="specs">
+<section class="section tricolor" id="specs">
   <div class="wrap">
     <p class="eyebrow">Специальности</p>
     <h2>Специальность — по навыкам кандидата</h2>
     <p class="lead">Подбираем должность под ваш опыт и подготовку: от водителей и механиков до операторов БПЛА и штурмовых подразделений. Должность указана заранее — в отношении к воинской части.</p>
     <div class="specs__grid">
-      <div class="spec spec--img" data-reveal>
+      <a class="spec spec--img" href="voditel.html" data-reveal>
         <img src="./assets/img/driver.jpg" alt="Военный грузовой автомобиль — работа водителем по контракту" width="960" height="537" loading="lazy">
-        <div class="spec__body"><h3>Водитель</h3><p>Категории B/C/CE. Перевозки личного состава и грузов, обслуживание техники.</p></div>
-      </div>
-      <div class="spec spec--img" data-reveal>
+        <div class="spec__body"><h3>Водитель</h3><p>Категории B/C/CE. Перевозки личного состава и грузов, обслуживание техники. Подробнее →</p></div>
+      </a>
+      <a class="spec spec--img" href="operator-bpla.html" data-reveal>
         <img src="./assets/img/drone.jpg" alt="Оператор управляет беспилотным летательным аппаратом в поле" width="960" height="537" loading="lazy">
-        <div class="spec__body"><h3>Оператор БПЛА</h3><p>Пилотирование и обслуживание беспилотных комплексов — с обучением в части.</p></div>
-      </div>
-      <div class="spec spec--img" data-reveal>
+        <div class="spec__body"><h3>Оператор БПЛА</h3><p>Пилотирование и обслуживание беспилотных комплексов — с обучением в части. Подробнее →</p></div>
+      </a>
+      <a class="spec spec--img" href="mehanik.html" data-reveal>
         <img src="./assets/img/mechanic.jpg" alt="Механик в воинской части выполняет сварочные работы" width="960" height="537" loading="lazy">
-        <div class="spec__body"><h3>Механик</h3><p>Ремонт, техническое обслуживание и поддержка автомобильной и специальной техники.</p></div>
-      </div>
+        <div class="spec__body"><h3>Механик</h3><p>Ремонт, техническое обслуживание и поддержка автомобильной и специальной техники. Подробнее →</p></div>
+      </a>
       <div class="spec spec--img" data-reveal>
         <img src="./assets/img/assault.jpg" alt="Боец штурмового подразделения в полной экипировке" width="960" height="537" loading="lazy">
         <div class="spec__body"><h3>Штурмовые подразделения</h3><p>Для кандидатов с соответствующей физической подготовкой и опытом.</p></div>
@@ -440,7 +464,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ ДОКУМЕНТЫ ═══════════ -->
-<section class="section" id="docs" style="padding-top:0">
+<section class="section tricolor" id="docs" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Требования и документы</p>
     <h2>Что нужно для оформления</h2>
@@ -471,7 +495,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ FAQ ═══════════ -->
-<section class="section" id="faq" style="padding-top:0">
+<section class="section tricolor" id="faq" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Частые вопросы</p>
     <h2>Отвечаем честно, до решения</h2>
@@ -482,7 +506,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
       </details>
       <details data-reveal>
         <summary>Какие выплаты я получу?</summary>
-        <p>Денежное довольствие — 210 000 ₽ в месяц. Единовременная выплата при подписании — от 2 100 000 до 4 000 000 ₽: сумма зависит от региона подписания контракта и специальности. Точные цифры для вашей ситуации назовём при звонке.</p>
+        <p>Единовременная выплата при подписании контракта — от 4 000 000 ₽: сумма зависит от региона подписания и специальности. Плюс ежемесячное денежное довольствие — оклад по должности и званию с надбавками. Точные цифры для вашей ситуации назовём при звонке.</p>
       </details>
       <details data-reveal>
         <summary>Как проходит оформление?</summary>
@@ -505,7 +529,7 @@ h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
 </section>
 
 <!-- ═══════════ ФИНАЛЬНАЯ ФОРМА ═══════════ -->
-<section class="section section--dark final" id="lead">
+<section class="section section--dark final tricolor" id="lead">
   <div class="wrap">
     <div>
       <p class="eyebrow">Заявка на консультацию</p>
